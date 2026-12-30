@@ -1,4 +1,4 @@
-// Zakawa local site — mobile menu, auto year, live search/filter, demo form
+// Zakawa local site — mobile menu, auto year, live search/filter, mailto contact form
 (function(){
 "use strict";
 // Mobile menu
@@ -37,17 +37,19 @@ chips.forEach(function(chip){chip.addEventListener("click",function(){
   apply();
 });});
 if(items.length)apply();
-// Demo contact form (local only, sends nothing)
+// Contact form: opens visitor mail client addressed to Zakawa
 var form=document.querySelector("[data-contact-form]");
 if(form){form.addEventListener("submit",function(e){
   e.preventDefault();
   var msg=form.querySelector("[data-form-msg]");
-  var name=form.elements.name.value.trim(),email=form.elements.email.value.trim(),text=form.elements.message.value.trim();
+  var name=form.elements.name.value.trim(),email=form.elements.email.value.trim(),topic=form.elements.topic.value,text=form.elements.message.value.trim();
   if(!name||!email||!text||email.indexOf("@")<1){
     if(msg)msg.textContent="من فضلك أكمل الاسم وبريدًا صحيحًا ورسالتك.";
     return;
   }
-  if(msg)msg.textContent="شكرًا يا "+name+"! هذا نموذج تجريبي محلي: لم تُرسَل رسالتك إلى خادم، وستعمل قنوات التواصل الرسمية عند الإطلاق.";
-  form.reset();
+  var subject=encodeURIComponent("زكاوة — "+topic+" — "+name);
+  var body=encodeURIComponent("الاسم: "+name+"\nالبريد: "+email+"\nالموضوع: "+topic+"\n\n"+text);
+  window.location.href="mailto:farahatsanabl@gmail.com?subject="+subject+"&body="+body;
+  if(msg)msg.textContent="فتحنا بريدك برسالة جاهزة إلى فريق زكاوة، اضغط إرسال هناك لإتمامها.";
 });}
 })();
